@@ -2,6 +2,24 @@
 
 格式大致遵循 [Keep a Changelog](https://keepachangelog.com/)。版本号与 `dev/gradle.properties` 的 `version` 对齐。
 
+## [0.2.0] - 2026-12-28
+
+### Changed
+
+- 定点 / 实时材质区分：定点按维度套原版旗帜图案 `item_model` 占位（主世界 globe / 下界 piglin / 末地 skull / 未知 flow）；实时仍为纸
+- 制图师结构卷默认出**定点**；`realtimeScrollChance` 默认 **0.05**；locate 失败不再降级为实时（跳过该 id）
+- locate 搜索半径按 `structure_set` spacing **自适应**（`useAdaptiveSearchRadius`，`searchRadius` 为上限）
+- 蓄力长音改客户端播放，松开 / 完成蓄力时停止
+
+### Consume
+
+- 实时 / 赌狗：locate 失败 **不消耗**
+- 三种卷：不安全落地 **消耗**
+
+### Config
+
+- 新增 `realtimeScrollChance`、`useAdaptiveSearchRadius`（见 `effects.json`）
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

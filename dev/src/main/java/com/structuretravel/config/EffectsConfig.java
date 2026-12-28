@@ -22,7 +22,13 @@ public class EffectsConfig {
 	public boolean offerCatalogBooks = true;
 	/** 每本图鉴独立出现概率 */
 	public double catalogBookChance = 0.40;
+	/** 结构卷出「实时」的概率；其余为定点（需 locate 成功） */
+	public double realtimeScrollChance = 0.05;
+	/** @deprecated 0.2 起用 realtimeScrollChance；保留以免旧 JSON 反序列化报错 */
+	@Deprecated
 	public boolean preferAnchoredScrolls = true;
+	/** 按 structure_set spacing 估 locate 半径；searchRadius 作上限/回退 */
+	public boolean useAdaptiveSearchRadius = true;
 	public boolean dedupeSoldChunks = true;
 
 	public int postTeleportProtectionTicks = 100;

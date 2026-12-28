@@ -1,6 +1,7 @@
 package com.structuretravel.item;
 
 import com.structuretravel.ModComponents;
+import com.structuretravel.clientbridge.ScrollChargeSoundBridge;
 import com.structuretravel.config.ModConfigs;
 import com.structuretravel.locate.SafeLanding;
 import com.structuretravel.locate.StructureLocator;
@@ -39,7 +40,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 /*
- * 2026-12-28 cursor edit: 蓄力传送门音效；传送后失明/隐身/抗性/火焰抗性/水下呼吸掩护加载
+ * 2026-12-28 cursor edit: 0.2 消耗规则；蓄力音客户端可停；不安全落地消耗
  */
 public class StructureScrollItem extends Item {
 	private static final int USE_TICKS = 32;
@@ -51,10 +52,18 @@ public class StructureScrollItem extends Item {
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		player.startUsingItem(hand);
-		if (!level.isClientSide()) {
-			level.playSound(null, player.blockPosition(), SoundEvents.PORTAL_TRIGGER, SoundSource.PLAYERS, 0.7F, 1.0F);
+		if (level.isClientSide()) {
+			ScrollChargeSoundBridge.startCharge.accept(player);
 		}
 		return InteractionResult.CONSUME;
+	}
+
+	@Override
+	public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+		if (level.isClientSide()) {
+			ScrollChargeSoundBridge.stopCharge.run();
+		}
+		return false;
 	}
 
 	@Override
@@ -73,7 +82,6 @@ public class StructureScrollItem extends Item {
 			return;
 		}
 		int used = USE_TICKS - remainingUseDuration;
-		// 蓄力期间周期性下界传送门环境音 + 粒子，掩盖即将发生的加载卡顿感
 		if (used % 8 == 0) {
 			level.playSound(null, entity.blockPosition(), SoundEvents.PORTAL_AMBIENT, SoundSource.PLAYERS, 0.45F, 0.9F + level.getRandom().nextFloat() * 0.2F);
 		}
@@ -94,6 +102,9 @@ public class StructureScrollItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+		if (level.isClientSide()) {
+			ScrollChargeSoundBridge.stopCharge.run();
+		}
 		if (!(entity instanceof ServerPlayer player) || !(level instanceof ServerLevel serverLevel)) {
 			return stack;
 		}
@@ -111,12 +122,14 @@ public class StructureScrollItem extends Item {
 		}
 		if (located.destination().isEmpty()) {
 			player.sendOverlayMessage(Component.translatable("structuretravel.message.locate_failed"));
+			// realtime + gambler: locate fail does not consume
 			return stack;
 		}
 
 		ServerLevel targetLevel = located.level();
 		if (!SafeLanding.teleport(player, targetLevel, located.destination().get())) {
 			player.sendOverlayMessage(Component.translatable("structuretravel.message.unsafe_landing"));
+			stack.shrink(1);
 			return stack;
 		}
 
@@ -136,7 +149,6 @@ public class StructureScrollItem extends Item {
 		int darknessTicks = Math.max(0, cfg.postTeleportDarknessTicks);
 		int nauseaTicks = Math.max(0, cfg.postTeleportNauseaTicks);
 
-		// 默认：黑暗 + 反胃 掩盖区块加载（比纯失明更像传送门、也少「完全瞎」）
 		if (darknessTicks > 0) {
 			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, darknessTicks, 0, false, false, true));
 		}
@@ -203,7 +215,6 @@ public class StructureScrollItem extends Item {
 			return new LocateResult(structureId, StructureLocator.findNearest(searchLevel, structureId.get(), origin), searchLevel);
 		}
 
-		// 赌狗：优先当前维度结构，多抽几次，避免抽到下界/末地却人在主世界
 		StructureDimension dim = DimensionHelper.fromLevel(playerLevel.dimension());
 		List<CatalogEntry> pool = new java.util.ArrayList<>(StructureCatalog.byDimension(dim));
 		if (pool.isEmpty()) {
@@ -246,5 +257,5 @@ public class StructureScrollItem extends Item {
 		}
 		return fallback;
 	}
-}
 
+}

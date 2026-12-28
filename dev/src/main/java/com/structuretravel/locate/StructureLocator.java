@@ -2,6 +2,7 @@ package com.structuretravel.locate;
 
 import com.mojang.datafixers.util.Pair;
 import com.structuretravel.config.ModConfigs;
+import com.structuretravel.config.StructureSetWeights;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -15,7 +16,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import java.util.Optional;
 
 /*
- * 2026-12-28 cursor edit: 封装 findNearestMapStructure（与 /locate 同源）
+ * 2026-12-28 cursor edit: locate；半径按 structure_set spacing 自适应
  */
 public final class StructureLocator {
 	private StructureLocator() {
@@ -28,7 +29,11 @@ public final class StructureLocator {
 			return Optional.empty();
 		}
 		HolderSet<Structure> set = HolderSet.direct(holder.get());
-		int radius = Math.max(8, ModConfigs.effects().searchRadius);
+		int radius = StructureSetWeights.estimateSearchRadius(
+				level.getServer(),
+				structureId,
+				ModConfigs.effects().searchRadius
+		);
 		Pair<BlockPos, Holder<Structure>> result = level.getChunkSource()
 				.getGenerator()
 				.findNearestMapStructure(level, set, origin, radius, false);
