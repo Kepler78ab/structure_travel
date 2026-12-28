@@ -1,0 +1,44 @@
+# structure-travel as a whole unit (docs + dev + dist)
+# dist/ is tracked on purpose (release jars)
+
+# Gradle / Loom (dev project)
+dev/.gradle/
+dev/build/
+dev/out/
+dev/classes/
+dev/remap/
+dev/run/
+dev/.tmp-gradle/
+dev/.tmp-sets/
+dev/.tmp/
+
+# Keep wrapper jar; ignore other jars under dev/
+dev/**/*.jar
+!dev/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+**/.idea/
+**/*.iml
+**/*.ipr
+**/*.iws
+**/.vscode/
+**/.settings/
+**/.classpath
+**/.project
+**/*.launch
+**/bin/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Crash / temp / logs
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+*.log
+.tmp/
+.tmp-sets/
