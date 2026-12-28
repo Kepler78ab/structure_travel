@@ -4,32 +4,42 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
- * 2026-12-28 cursor edit: effects.json——特效、交易数量、经济（非结构表）
+ * 2026-12-28 cursor edit: effects.json — 0.3 origin / realtime fails / trade relax
  */
 public class EffectsConfig {
 	public List<ItemCount> defaultConsumables = List.of(new ItemCount("minecraft:ender_eye", 1));
 	public PreciousPool preciousPool = new PreciousPool();
+	/** Max locate radius (chunks); also expanding-search cap */
 	public int searchRadius = 128;
 	public int gamblerEmeraldCost = 2;
 	public boolean autoEnableNewStructures = true;
 	public Integer defaultMinLevel = null;
 	public int catalogBookCostEmeralds = 8;
-	/** 未手写规则时的发现默认权重（读不到 structure_set 时） */
 	public int discoveredDefaultWeight = 75;
 	public int scrollsPerVillagerMin = 5;
 	public int scrollsPerVillagerMax = 11;
 	public boolean offerGambler = true;
 	public boolean offerCatalogBooks = true;
-	/** 每本图鉴独立出现概率 */
 	public double catalogBookChance = 0.40;
-	/** 结构卷出「实时」的概率；其余为定点（需 locate 成功） */
+	/** Chance to append at most one realtime scroll after anchored fills */
 	public double realtimeScrollChance = 0.05;
-	/** @deprecated 0.2 起用 realtimeScrollChance；保留以免旧 JSON 反序列化报错 */
+	/** @deprecated kept for old JSON */
 	@Deprecated
 	public boolean preferAnchoredScrolls = true;
-	/** 按 structure_set spacing 估 locate 半径；searchRadius 作上限/回退 */
 	public boolean useAdaptiveSearchRadius = true;
 	public boolean dedupeSoldChunks = true;
+
+	/**
+	 * Trade/use locate origin: {@code world_spawn} (default) or {@code villager}.
+	 */
+	public String locateOriginMode = "world_spawn";
+	/** Beyond this Chebyshev chunk distance from spawn, snap to n×n grid */
+	public int originGridSwitchChunks = 64;
+	public int originGridSizeChunks = 32;
+	/** After this many skipped offers while filling, relax id + destination dedupe */
+	public int dedupeRelaxAfterSkips = 8;
+	/** Realtime locate failures allowed before the scroll is destroyed */
+	public int realtimeMaxFails = 3;
 
 	public int postTeleportProtectionTicks = 100;
 	public int postTeleportDarknessTicks = 70;

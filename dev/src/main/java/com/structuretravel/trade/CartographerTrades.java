@@ -6,6 +6,7 @@ import com.structuretravel.config.EffectsConfig;
 import com.structuretravel.config.ModConfigs;
 import com.structuretravel.item.CatalogBookItem;
 import com.structuretravel.item.ScrollAppearances;
+import com.structuretravel.locate.LocateOrigins;
 import com.structuretravel.locate.StructureLocator;
 import com.structuretravel.scroll.ScrollData;
 import com.structuretravel.structure.CatalogEntry;
@@ -30,7 +31,7 @@ import java.util.Optional;
 import java.util.Set;
 
 /*
- * 2026-12-28 cursor edit: 5~11 加权卷；默认定点；realtimeScrollChance≈5%；locate 失败不出货
+ * 2026-12-28 cursor edit: 0.3 spawn/grid origin, two-step locate, relax dedupe, max 1 realtime
  */
 public final class CartographerTrades {
 	private CartographerTrades() {
@@ -49,24 +50,63 @@ public final class CartographerTrades {
 		int min = Math.max(0, config.scrollsPerVillagerMin);
 		int max = Math.max(min, config.scrollsPerVillagerMax);
 		int wanted = min + (max > min ? random.nextInt(max - min + 1) : 0);
-		double realtimeChance = Math.max(0.0, Math.min(1.0, config.realtimeScrollChance));
+		int relaxAfter = Math.max(1, config.dedupeRelaxAfterSkips);
 
+		BlockPos searchOrigin = LocateOrigins.forTrade(level, villager.blockPosition());
 		Set<String> used = new HashSet<>();
 		int added = 0;
+		int skips = 0;
+		boolean relax = false;
 		int guard = 0;
-		while (added < wanted && !pool.isEmpty() && guard++ < 64) {
+
+		while (added < wanted && !pool.isEmpty() && guard++ < 96) {
 			CatalogEntry entry = pickWeighted(pool, random);
-			if (entry == null || !used.add(entry.id().toString())) {
+			if (entry == null) {
+				break;
+			}
+			if (!relax && !used.add(entry.id().toString())) {
+				skips++;
+				if (skips >= relaxAfter) {
+					relax = true;
+				}
 				pool.removeIf(e -> used.contains(e.id().toString()));
 				continue;
 			}
-			boolean wantRealtime = random.nextDouble() < realtimeChance;
-			MerchantOffer offer = createStructureOffer(villager, level, entry, random, wantRealtime);
+
+			MerchantOffer offer = createAnchoredOffer(level, entry, searchOrigin, random, relax);
 			if (offer != null) {
 				offers.add(offer);
 				added++;
+				used.add(entry.id().toString());
+				if (!relax) {
+					pool.removeIf(e -> e.id().equals(entry.id()));
+				}
+			} else {
+				skips++;
+				if (skips >= relaxAfter) {
+					relax = true;
+				}
+				if (!relax) {
+					used.add(entry.id().toString());
+					pool.removeIf(e -> e.id().equals(entry.id()));
+				}
 			}
-			pool.removeIf(e -> e.id().equals(entry.id()));
+		}
+
+		// At most one realtime scroll
+		double realtimeChance = Math.max(0.0, Math.min(1.0, config.realtimeScrollChance));
+		if (realtimeChance > 0 && random.nextDouble() < realtimeChance && !pool.isEmpty()) {
+			List<CatalogEntry> realtimePool = new ArrayList<>(StructureCatalog.eligibleForLevel(villagerLevel));
+			CatalogEntry pick = pickWeighted(realtimePool, random);
+			if (pick != null) {
+				ItemStack scroll = new ItemStack(ModItems.REALTIME_SCROLL);
+				scroll.set(ModComponents.SCROLL_DATA, ScrollData.realtime(pick.id()));
+				scroll.set(DataComponents.CUSTOM_NAME, Component.translatable(
+						"structuretravel.item.scroll_named",
+						StructureNames.display(pick.id(), pick.displayNameOverride())
+				));
+				offers.add(TradePricing.offerForStructure(pick.id(), scroll, random));
+			}
 		}
 
 		if (config.offerGambler) {
@@ -109,34 +149,29 @@ public final class CartographerTrades {
 		return pool.get(pool.size() - 1);
 	}
 
-	private static MerchantOffer createStructureOffer(
-			Villager villager,
+	private static MerchantOffer createAnchoredOffer(
 			ServerLevel level,
 			CatalogEntry entry,
+			BlockPos searchOrigin,
 			RandomSource random,
-			boolean wantRealtime
+			boolean relax
 	) {
-		ItemStack scroll;
-		if (wantRealtime) {
-			scroll = new ItemStack(ModItems.REALTIME_SCROLL);
-			scroll.set(ModComponents.SCROLL_DATA, ScrollData.realtime(entry.id()));
-		} else {
-			BlockPos origin = villager.blockPosition();
-			Optional<BlockPos> found = StructureLocator.findNearest(level, entry.id(), origin);
-			if (found.isEmpty()) {
-				return null;
-			}
-			if (ModConfigs.effects().dedupeSoldChunks && SoldDestinationTracker.isSold(level.dimension(), found.get())) {
-				return null;
-			}
-			scroll = new ItemStack(ModItems.ANCHORED_SCROLL);
-			GlobalPos anchor = GlobalPos.of(level.dimension(), origin);
-			GlobalPos dest = GlobalPos.of(level.dimension(), found.get());
-			scroll.set(ModComponents.SCROLL_DATA, ScrollData.anchored(entry.id(), anchor, Optional.of(dest)));
-			ScrollAppearances.applyAnchoredModel(scroll, entry.dimension());
-			if (ModConfigs.effects().dedupeSoldChunks) {
-				SoldDestinationTracker.mark(level.dimension(), found.get());
-			}
+		Optional<BlockPos> found = StructureLocator.findNearestExpanding(level, entry.id(), searchOrigin);
+		if (found.isEmpty()) {
+			return null;
+		}
+		boolean dedupe = ModConfigs.effects().dedupeSoldChunks && !relax;
+		if (dedupe && SoldDestinationTracker.isSold(level.dimension(), found.get())) {
+			return null;
+		}
+
+		ItemStack scroll = new ItemStack(ModItems.ANCHORED_SCROLL);
+		GlobalPos anchor = GlobalPos.of(level.dimension(), searchOrigin);
+		GlobalPos dest = GlobalPos.of(level.dimension(), found.get());
+		scroll.set(ModComponents.SCROLL_DATA, ScrollData.anchored(entry.id(), anchor, Optional.of(dest)));
+		ScrollAppearances.applyAnchoredModel(scroll, entry.dimension());
+		if (ModConfigs.effects().dedupeSoldChunks) {
+			SoldDestinationTracker.mark(level.dimension(), found.get());
 		}
 
 		scroll.set(DataComponents.CUSTOM_NAME, Component.translatable(

@@ -12,13 +12,16 @@
 	"structuretravel.dimension.unknown": "Uncategorized Structures",
 	"structuretravel.book.empty": "(No structures enabled for this dimension)",
 	"structuretravel.tooltip.kind.realtime": "Realtime: locates from your position",
-	"structuretravel.tooltip.kind.anchored": "Anchored: locates from purchase village",
+	"structuretravel.tooltip.kind.anchored": "Anchored: pre-located from spawn/grid origin",
 	"structuretravel.tooltip.kind.gambler": "Gambler: random structure on use",
 	"structuretravel.tooltip.target": "Target: %s",
 	"structuretravel.tooltip.destination": "Destination: %s, %s, %s",
-	"structuretravel.tooltip.anchor": "Anchor XZ: %s, %s",
+	"structuretravel.tooltip.anchor": "Search origin XZ: %s, %s",
+	"structuretravel.tooltip.realtime_fails_left": "Locate fails left: %s / %s",
 	"structuretravel.message.invalid_scroll": "This scroll is incomplete.",
 	"structuretravel.message.no_structure": "No structure available.",
 	"structuretravel.message.locate_failed": "Could not locate the structure.",
-	"structuretravel.message.unsafe_landing": "No safe landing near the structure."
+	"structuretravel.message.unsafe_landing": "No safe landing near the structure.",
+	"structuretravel.message.realtime_fails_left": "Locate failed. Attempts left: %s",
+	"structuretravel.message.realtime_exhausted": "The scroll burns out after too many failed locates."
 }

@@ -40,7 +40,7 @@ import java.util.Optional;
 import java.util.function.Consumer;
 
 /*
- * 2026-12-28 cursor edit: 0.2 消耗规则；蓄力音客户端可停；不安全落地消耗
+ * 2026-12-28 cursor edit: 0.3 realtime fail budget + fire destroy; charge sound bridge
  */
 public class StructureScrollItem extends Item {
 	private static final int USE_TICKS = 32;
@@ -122,13 +122,16 @@ public class StructureScrollItem extends Item {
 		}
 		if (located.destination().isEmpty()) {
 			player.sendOverlayMessage(Component.translatable("structuretravel.message.locate_failed"));
-			// realtime + gambler: locate fail does not consume
+			if (data.kind() == ScrollKind.REALTIME) {
+				return onRealtimeLocateFailed(stack, player, data);
+			}
 			return stack;
 		}
 
 		ServerLevel targetLevel = located.level();
 		if (!SafeLanding.teleport(player, targetLevel, located.destination().get())) {
 			player.sendOverlayMessage(Component.translatable("structuretravel.message.unsafe_landing"));
+			playGoneSound(player);
 			stack.shrink(1);
 			return stack;
 		}
@@ -140,6 +143,34 @@ public class StructureScrollItem extends Item {
 
 		stack.shrink(1);
 		return stack;
+	}
+
+	private static ItemStack onRealtimeLocateFailed(ItemStack stack, ServerPlayer player, ScrollData data) {
+		int maxFails = Math.max(1, ModConfigs.effects().realtimeMaxFails);
+		int fails = data.realtimeFails() + 1;
+		if (fails >= maxFails) {
+			player.sendOverlayMessage(Component.translatable("structuretravel.message.realtime_exhausted"));
+			playGoneSound(player);
+			stack.shrink(1);
+			return stack;
+		}
+		stack.set(ModComponents.SCROLL_DATA, data.withRealtimeFails(fails));
+		player.sendOverlayMessage(Component.translatable(
+				"structuretravel.message.realtime_fails_left",
+				maxFails - fails
+		));
+		return stack;
+	}
+
+	private static void playGoneSound(ServerPlayer player) {
+		player.level().playSound(
+				null,
+				player.blockPosition(),
+				SoundEvents.FIRE_EXTINGUISH,
+				SoundSource.PLAYERS,
+				1.0F,
+				0.8F + player.getRandom().nextFloat() * 0.2F
+		);
 	}
 
 	private static void applyArrivalProtection(ServerPlayer player) {
@@ -177,6 +208,11 @@ public class StructureScrollItem extends Item {
 			String override = StructureCatalog.find(id).map(CatalogEntry::displayNameOverride).orElse(null);
 			tooltip.accept(Component.translatable("structuretravel.tooltip.target", StructureNames.display(id, override)));
 		});
+		if (data.kind() == ScrollKind.REALTIME) {
+			int maxFails = Math.max(1, ModConfigs.effects().realtimeMaxFails);
+			int left = Math.max(0, maxFails - data.realtimeFails());
+			tooltip.accept(Component.translatable("structuretravel.tooltip.realtime_fails_left", left, maxFails));
+		}
 		data.destination().ifPresent(pos -> tooltip.accept(Component.translatable(
 				"structuretravel.tooltip.destination",
 				pos.pos().getX(),
@@ -257,5 +293,4 @@ public class StructureScrollItem extends Item {
 		}
 		return fallback;
 	}
-
 }

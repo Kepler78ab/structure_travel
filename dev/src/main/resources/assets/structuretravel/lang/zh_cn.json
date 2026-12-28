@@ -12,13 +12,16 @@
 	"structuretravel.dimension.unknown": "未分类结构",
 	"structuretravel.book.empty": "（该维度暂无启用结构）",
 	"structuretravel.tooltip.kind.realtime": "实时：以你当前位置搜索",
-	"structuretravel.tooltip.kind.anchored": "定点：以购入村庄位置搜索",
+	"structuretravel.tooltip.kind.anchored": "定点：购入时以出生点/网格原点预定位",
 	"structuretravel.tooltip.kind.gambler": "赌狗：使用时随机结构",
 	"structuretravel.tooltip.target": "目标：%s",
 	"structuretravel.tooltip.destination": "目的地：%s, %s, %s",
-	"structuretravel.tooltip.anchor": "锚点 XZ：%s, %s",
+	"structuretravel.tooltip.anchor": "搜索原点 XZ：%s, %s",
+	"structuretravel.tooltip.realtime_fails_left": "剩余失败次数：%s / %s",
 	"structuretravel.message.invalid_scroll": "这张卷轴数据不完整。",
 	"structuretravel.message.no_structure": "没有可用的结构。",
 	"structuretravel.message.locate_failed": "未能定位到该结构。",
-	"structuretravel.message.unsafe_landing": "结构附近找不到安全落点。"
+	"structuretravel.message.unsafe_landing": "结构附近找不到安全落点。",
+	"structuretravel.message.realtime_fails_left": "定位失败。剩余次数：%s",
+	"structuretravel.message.realtime_exhausted": "失败次数用尽，卷轴燃尽了。"
 }

@@ -2,6 +2,21 @@
 
 格式大致遵循 [Keep a Changelog](https://keepachangelog.com/)。版本号与 `dev/gradle.properties` 的 `version` 对齐。
 
+## [0.3.0] - 2026-12-28
+
+### Changed
+
+- 定点交易搜索原点默认 **世界出生点**（`locateOriginMode=world_spawn`）；可改 `villager`
+- 距出生点 **>64 区块** 时用 **32×32** 网格代理原点
+- locate **两档扩圈**（adaptive → min(2×, searchRadius)）
+- 交易 skip 过多（默认 8）后放松结构 id / 目的地区块去重，保证货架张数
+- 每村民最多 **1** 张实时卷（`realtimeScrollChance`）
+- 实时卷 locate **失败满 3 次销毁** + 火焰熄灭音；tooltip 显示剩余次数
+
+### Config
+
+- `locateOriginMode`、`originGridSwitchChunks`、`originGridSizeChunks`、`dedupeRelaxAfterSkips`、`realtimeMaxFails`
+
 ## [0.2.0] - 2026-12-28
 
 ### Changed
