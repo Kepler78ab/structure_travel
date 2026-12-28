@@ -1,0 +1,27 @@
+# Changelog
+
+格式大致遵循 [Keep a Changelog](https://keepachangelog.com/)。版本号与 `dev/gradle.properties` 的 `version` 对齐。
+
+## [0.1.0] - 2026-12-28
+
+### Added
+
+- 结构传送卷轴：定点（anchored）、实时（realtime）、赌狗（gambler）
+- 三本维度图鉴书（主世界 / 下界 / 末地）；制图师每本独立 **40%** 报价概率
+- 制图师交易：加权抽取 **5～11** 张不重复结构卷；可选赌狗卷
+- 分层配置 `config/structuretravel_config/`（`effects.json` + `structure_config/`）
+- 内置原版结构规则表（村庄 / 废门 / 废弃营地等默认关闭）
+- 存档级 `discovered.json`：未配置结构自动启用，并按 `structure_set` spacing 估交易 weight（读不到则 75）
+- 传送前后特效：蓄力传送门音效/粒子；到达后黑暗、反胃、隐身、抗性、火焰抗性、水下呼吸
+- 安全落地检索；已售目的地区块可选去重
+- 打包脚本 `package.ps1` / `package.bat` → `dist/<version>/`
+
+### Notes
+
+- 目标运行时：Minecraft **26.3** / Fabric Loader **0.20.1** / Fabric API **0.169.0+26.3** / Java **25**
+- 客户端与服务端安装**同一份** jar（`environment: *`）
+- 自动估权 v1 主要使用公开 `spacing`，未读 `frequency`（见 docs 分析_03）
+
+### Docs
+
+- `docs/0.1/` 分析与计划基线；交接说明见 `交接_01_0.1使用说明与配置生成.md`

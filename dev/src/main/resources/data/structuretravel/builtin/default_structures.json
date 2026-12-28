@@ -1,0 +1,264 @@
+{
+    "structures":  {
+                       "minecraft:ancient_city":  {
+                                                      "weight":  100,
+                                                      "dimension":  "overworld",
+                                                      "enabled": true
+                                                  },
+                       "minecraft:trial_chambers":  {
+                                                        "weight":  100,
+                                                        "dimension":  "overworld",
+                                                        "enabled": true
+                                                    },
+                       "minecraft:stronghold":  {
+                                                    "weight":  95,
+                                                    "dimension":  "overworld",
+                                                    "enabled": true
+                                                },
+                       "minecraft:mansion":  {
+                                                 "weight":  90,
+                                                 "dimension":  "overworld",
+                                                 "enabled": true
+                                             },
+                       "minecraft:monument":  {
+                                                  "weight":  85,
+                                                  "dimension":  "overworld",
+                                                  "enabled": true
+                                              },
+                       "minecraft:trail_ruins":  {
+                                                     "weight":  80,
+                                                     "dimension":  "overworld",
+                                                     "enabled": true
+                                                 },
+                       "minecraft:pillager_outpost":  {
+                                                          "weight":  75,
+                                                          "dimension":  "overworld",
+                                                          "enabled": true
+                                                      },
+                       "minecraft:desert_pyramid":  {
+                                                        "weight":  70,
+                                                        "dimension":  "overworld",
+                                                        "enabled": true
+                                                    },
+                       "minecraft:jungle_pyramid":  {
+                                                        "weight":  70,
+                                                        "dimension":  "overworld",
+                                                        "enabled": true
+                                                    },
+                       "minecraft:swamp_hut":  {
+                                                   "weight":  55,
+                                                   "dimension":  "overworld",
+                                                   "enabled": true
+                                               },
+                       "minecraft:igloo":  {
+                                               "weight":  50,
+                                               "dimension":  "overworld",
+                                               "enabled": true
+                                           },
+                       "minecraft:village_plains":  {
+                                                        "weight":  0,
+                                                        "dimension":  "overworld",
+                                                        "enabled": false
+                                                    },
+                       "minecraft:village_desert":  {
+                                                        "weight":  0,
+                                                        "dimension":  "overworld",
+                                                        "enabled": false
+                                                    },
+                       "minecraft:village_savanna":  {
+                                                         "weight":  0,
+                                                         "dimension":  "overworld",
+                                                         "enabled": false
+                                                     },
+                       "minecraft:village_taiga":  {
+                                                       "weight":  0,
+                                                       "dimension":  "overworld",
+                                                       "enabled": false
+                                                   },
+                       "minecraft:village_snowy":  {
+                                                       "weight":  0,
+                                                       "dimension":  "overworld",
+                                                       "enabled": false
+                                                   },
+                       "minecraft:mineshaft":  {
+                                                   "weight":  0,
+                                                   "dimension":  "overworld",
+                                                   "enabled": false
+                                               },
+                       "minecraft:mineshaft_mesa":  {
+                                                        "weight":  0,
+                                                        "dimension":  "overworld",
+                                                        "enabled": false
+                                                    },
+                       "minecraft:buried_treasure":  {
+                                                         "weight":  15,
+                                                         "dimension":  "overworld",
+                                                         "enabled": true
+                                                     },
+                       "minecraft:shipwreck":  {
+                                                   "weight":  20,
+                                                   "dimension":  "overworld",
+                                                   "enabled": true
+                                               },
+                       "minecraft:shipwreck_beached":  {
+                                                           "weight":  15,
+                                                           "dimension":  "overworld",
+                                                           "enabled": true
+                                                       },
+                       "minecraft:ocean_ruin_cold":  {
+                                                         "weight":  15,
+                                                         "dimension":  "overworld",
+                                                         "enabled": true
+                                                     },
+                       "minecraft:ocean_ruin_warm":  {
+                                                         "weight":  15,
+                                                         "dimension":  "overworld",
+                                                         "enabled": true
+                                                     },
+                       "minecraft:ruined_portal":  {
+                                                       "weight":  0,
+                                                       "dimension":  "overworld",
+                                                       "enabled": false
+                                                   },
+                       "minecraft:ruined_portal_desert":  {
+                                                              "weight":  0,
+                                                              "dimension":  "overworld",
+                                                              "enabled": false
+                                                          },
+                       "minecraft:ruined_portal_jungle":  {
+                                                              "weight":  0,
+                                                              "dimension":  "overworld",
+                                                              "enabled": false
+                                                          },
+                       "minecraft:ruined_portal_mountain":  {
+                                                                "weight":  0,
+                                                                "dimension":  "overworld",
+                                                                "enabled": false
+                                                            },
+                       "minecraft:ruined_portal_ocean":  {
+                                                             "weight":  0,
+                                                             "dimension":  "overworld",
+                                                             "enabled": false
+                                                         },
+                       "minecraft:ruined_portal_swamp":  {
+                                                             "weight":  0,
+                                                             "dimension":  "overworld",
+                                                             "enabled": false
+                                                         },
+                       "minecraft:ruined_portal_nether":  {
+                                                              "weight":  0,
+                                                              "dimension":  "nether",
+                                                              "enabled": false
+                                                          },
+                       "minecraft:fortress":  {
+                                                  "weight":  100,
+                                                  "dimension":  "nether",
+                                                  "enabled": true
+                                              },
+                       "minecraft:bastion_remnant":  {
+                                                         "weight":  95,
+                                                         "dimension":  "nether",
+                                                         "enabled": true
+                                                     },
+                       "minecraft:nether_fossil":  {
+                                                       "weight":  20,
+                                                       "dimension":  "nether",
+                                                       "enabled": true
+                                                   },
+                       "minecraft:end_city":  {
+                                                  "weight":  100,
+                                                  "dimension":  "end",
+                                                  "enabled": true
+                                              },
+                       "minecraft:abandoned_camp_bamboo_jungle":  {
+                                                                      "weight":  0,
+                                                                      "dimension":  "overworld",
+                                                                      "enabled": false
+                                                                  },
+                       "minecraft:abandoned_camp_birch_forest":  {
+                                                                     "weight":  0,
+                                                                     "dimension":  "overworld",
+                                                                     "enabled": false
+                                                                 },
+                       "minecraft:abandoned_camp_cherry_grove":  {
+                                                                     "weight":  0,
+                                                                     "dimension":  "overworld",
+                                                                     "enabled": false
+                                                                 },
+                       "minecraft:abandoned_camp_dappled_forest":  {
+                                                                       "weight":  0,
+                                                                       "dimension":  "overworld",
+                                                                       "enabled": false
+                                                                   },
+                       "minecraft:abandoned_camp_flower_forest":  {
+                                                                      "weight":  0,
+                                                                      "dimension":  "overworld",
+                                                                      "enabled": false
+                                                                  },
+                       "minecraft:abandoned_camp_forest":  {
+                                                               "weight":  0,
+                                                               "dimension":  "overworld",
+                                                               "enabled": false
+                                                           },
+                       "minecraft:abandoned_camp_meadow":  {
+                                                               "weight":  0,
+                                                               "dimension":  "overworld",
+                                                               "enabled": false
+                                                           },
+                       "minecraft:abandoned_camp_old_growth_birch_forest":  {
+                                                                                "weight":  0,
+                                                                                "dimension":  "overworld",
+                                                                                "enabled": false
+                                                                            },
+                       "minecraft:abandoned_camp_old_growth_pine_taiga":  {
+                                                                              "weight":  0,
+                                                                              "dimension":  "overworld",
+                                                                              "enabled": false
+                                                                          },
+                       "minecraft:abandoned_camp_old_growth_spruce_taiga":  {
+                                                                                "weight":  0,
+                                                                                "dimension":  "overworld",
+                                                                                "enabled": false
+                                                                            },
+                       "minecraft:abandoned_camp_pale_garden":  {
+                                                                    "weight":  0,
+                                                                    "dimension":  "overworld",
+                                                                    "enabled": false
+                                                                },
+                       "minecraft:abandoned_camp_savanna":  {
+                                                                "weight":  0,
+                                                                "dimension":  "overworld",
+                                                                "enabled": false
+                                                            },
+                       "minecraft:abandoned_camp_snowy_taiga":  {
+                                                                    "weight":  0,
+                                                                    "dimension":  "overworld",
+                                                                    "enabled": false
+                                                                },
+                       "minecraft:abandoned_camp_sparse_jungle":  {
+                                                                      "weight":  0,
+                                                                      "dimension":  "overworld",
+                                                                      "enabled": false
+                                                                  },
+                       "minecraft:abandoned_camp_swamp":  {
+                                                              "weight":  0,
+                                                              "dimension":  "overworld",
+                                                              "enabled": false
+                                                          },
+                       "minecraft:abandoned_camp_taiga":  {
+                                                              "weight":  0,
+                                                              "dimension":  "overworld",
+                                                              "enabled": false
+                                                          },
+                       "minecraft:abandoned_camp_windswept_forest":  {
+                                                                         "weight":  0,
+                                                                         "dimension":  "overworld",
+                                                                         "enabled": false
+                                                                     },
+                       "minecraft:abandoned_camp_wooded_badlands":  {
+                                                                        "weight":  0,
+                                                                        "dimension":  "overworld",
+                                                                        "enabled": false
+                                                                    }
+                   }
+}

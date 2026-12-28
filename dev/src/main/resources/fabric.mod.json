@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "structuretravel",
+	"version": "${version}",
+	"name": "Structure Travel",
+	"description": "Cartographer-sold structure teleport scrolls and dimension catalog books.",
+	"authors": [
+		"domcm"
+	],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.structuretravel.StructureTravelMod"
+		],
+		"client": [
+			"com.structuretravel.client.StructureTravelClient"
+		]
+	},
+	"mixins": [
+		"structuretravel.mixins.json",
+		{
+			"config": "structuretravel.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
